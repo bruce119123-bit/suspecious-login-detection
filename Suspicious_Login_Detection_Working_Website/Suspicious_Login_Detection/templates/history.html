@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-heading"><div><div class="eyebrow">AUDIT TRAIL / <b>EVENT ARCHIVE</b></div><h1>Login history<span class="accent">.</span></h1><p class="muted">Review the recorded login events and their risk assessments.</p></div><a class="outline-btn" href="{{ url_for('export_csv') }}">↓ EXPORT CSV</a></div>
+<div class="panel table-panel history-table"><div class="table-scroll"><table><thead><tr><th>DATE & TIME</th><th>IP ADDRESS</th><th>LOCATION</th><th>DEVICE / OS</th><th>BROWSER</th><th>RISK SCORE</th><th>RESULT</th><th>REASONS</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.login_time }}</td><td class="mono">{{ r.ip_address }}</td><td>{{ r.city }}, {{ r.country }}</td><td>{{ r.device }}<small class="sub-cell">{{ r.operating_system }}</small></td><td>{{ r.browser }}</td><td><span class="risk-text {{ r.risk_level|lower }}">{{ r.risk_level }} · {{ r.risk_score }}</span></td><td><span class="status {{ 'failed' if not r.success else 'ok' }}">{{ 'FAILED' if not r.success else 'SUCCESS' }}</span></td><td class="reason-cell">{{ r.reasons or '—' }}</td></tr>{% else %}<tr><td colspan="8" class="empty-table">No events recorded yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

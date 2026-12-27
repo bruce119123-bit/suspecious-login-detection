@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}{{ 'Create account' if mode=='signup' else 'Sign in' }} | Sentinel{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div class="auth-brand"><span class="brand-mark">S</span><div><b>SENTINEL</b><small>LOGIN INTELLIGENCE PLATFORM</small></div></div>
+  <div class="auth-kicker">IDENTITY SECURITY / ACCESS PORTAL</div>
+  <h1>{{ 'Create your account.' if mode=='signup' else 'Welcome back.' }}</h1>
+  <p class="muted">{{ 'Start monitoring suspicious login behavior with an explainable risk engine.' if mode=='signup' else 'Sign in to access your security monitoring dashboard.' }}</p>
+  <form method="post" class="auth-form">
+    {% if mode=='signup' %}<label>FULL NAME</label><input name="name" placeholder="Your name" required>{% endif %}
+    <label>EMAIL ADDRESS</label><input name="email" type="email" placeholder="you@example.com" required>
+    <label>PASSWORD</label><input name="password" type="password" placeholder="At least 8 characters" minlength="8" required>
+    <button class="primary-btn full" type="submit">{{ 'CREATE ACCOUNT' if mode=='signup' else 'SIGN IN SECURELY' }} <span>→</span></button>
+  </form>
+  <div class="auth-switch">{% if mode=='signup' %}Already registered? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New to Sentinel? <a href="{{ url_for('signup') }}">Create an account</a>{% endif %}</div>
+  <div class="auth-foot"><span class="live-dot"></span> ENCRYPTED PASSWORD STORAGE · LOCAL DEMO</div>
+</div>
+{% endblock %}

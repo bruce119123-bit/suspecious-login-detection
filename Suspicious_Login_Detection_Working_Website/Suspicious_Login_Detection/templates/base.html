@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Sentinel | Login Intelligence{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+{% if session.get('user_id') %}
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">S</span><span>SENTINEL<small>LOGIN INTELLIGENCE</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <a class="nav-link {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>▦</span> Overview</a>
+  <a class="nav-link {% if request.endpoint=='history' %}active{% endif %}" href="{{ url_for('history') }}"><span>◷</span> Login history</a>
+  <div class="side-bottom"><div class="secure-pill"><i></i> SYSTEM OPERATIONAL</div><div class="profile"><div class="avatar">{{ session.get('user_name','U')[:1]|upper }}</div><div><b>{{ session.get('user_name') }}</b><small>{{ session.get('user_email') }}</small></div></div><a class="logout" href="{{ url_for('logout') }}">↗ Sign out</a></div>
+</aside>
+{% endif %}
+<main class="{% if session.get('user_id') %}main-area{% else %}auth-area{% endif %}">
+  {% if session.get('user_id') %}<header class="topbar"><div><span class="eyebrow">SECURITY OPERATIONS / <b>OVERVIEW</b></span></div><div class="top-right"><span class="live-dot"></span> LIVE MONITORING <span class="top-date" id="clock"></span></div></header>{% endif %}
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<script>
+const clock=document.getElementById('clock');if(clock){const update=()=>clock.textContent=new Date().toLocaleString();update();setInterval(update,1000);}
+</script>
+{% block scripts %}{% endblock %}
+</body></html>
